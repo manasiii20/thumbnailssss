@@ -9,11 +9,11 @@
 
   /* Same width as the browser window (x 180-1819), 44 px below it.
      Pills copy the reference tags: they hug their text, white fill, hairline
-     cool-grey border, Inter regular in slate. Every size is a multiple of the
-     font size (--f), which the script below picks so the row spans exactly
-     1640 px. */
+     border, Inter regular in slate. Every size is a multiple of the font
+     size (--f). The first pill starts at the window's left edge, the last
+     ends at its right edge, with equal space between them. */
   .row {
-    --f: 30px;
+    --f: 24px;
     position: absolute; left: 180px; top: 1457px; width: 1640px;
     display: flex; justify-content: space-between;
   }
@@ -21,14 +21,17 @@
     flex: none; display: flex; align-items: center; gap: calc(var(--f) * 0.5);
     height: calc(var(--f) * 2.2); box-sizing: border-box;
     padding: 0 calc(var(--f) * 1.05);
-    border-radius: 999px; background: #ffffff;
-    border: calc(var(--f) * 0.075) solid #e4e4ed;
-    box-shadow: 0 1px 2px rgba(40, 40, 70, 0.04);
+    border-radius: 999px;
+    /* soft white: lets a little of the glow through */
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(18px) saturate(120%);
+    border: calc(var(--f) * 0.07) solid rgba(70, 50, 60, 0.11);
+    box-shadow: 0 1px 2px rgba(80, 40, 40, 0.05);
     font-family: "Inter", sans-serif; font-size: var(--f); font-weight: 400;
     letter-spacing: -0.005em; color: #3b3b50; white-space: nowrap;
   }
-  .n { color: #a0a0b2; font-feature-settings: "tnum"; }
-  .sep { color: #c9c9d6; }
+  .n { color: #9c94a0; font-feature-settings: "tnum"; }
+  .sep { color: #cbbfc4; }
 </style></head><body>
 <div class="row">
   <div class="pill"><span class="n">01</span><span>Cognitive Bias in Design</span></div>
@@ -37,18 +40,6 @@
 </div>
 <script>
 if (location.hash === "#print") document.body.classList.add("print");
-// Pick the font size so the pills, with the reference's gap of 0.7 x font size
-// between them, fill the 1640 px row exactly.
-document.fonts.ready.then(() => {
-  const row = document.querySelector(".row"), pills = [...row.children];
-  let f = 30;
-  for (let i = 0; i < 8; i++) {
-    row.style.setProperty("--f", f + "px");
-    const used = pills.reduce((w, p) => w + p.getBoundingClientRect().width, 0) + 2 * 0.7 * f;
-    f *= 1640 / used;
-  }
-  row.style.setProperty("--f", f + "px");
-  window.fitted = f;
-});
+document.fonts.ready.then(() => { window.fitted = 24; });
 </script>
 </body></html>
