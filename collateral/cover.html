@@ -10,26 +10,49 @@
   /* Same width as the browser window (x 180-1819), 44 px below it. */
   .row { position: absolute; left: 180px; top: 1457px; width: 1640px; display: flex; gap: 40px; }
 
-  /* Styled after the reference tag pills: white, hairline cool-grey border,
-     Inter in dark slate, text centred. Not buttons, so no arrows. */
+  /* Frosted glass: see-through white that blurs the glow behind it, a bright
+     rim that fades from the top, a soft sheen on the upper half. Labels, not
+     buttons, so no arrows. */
   .pill {
+    position: relative; isolation: isolate;
     flex: 1; height: 84px; box-sizing: border-box; padding: 0 32px;
-    display: flex; align-items: center; justify-content: center; gap: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
     border-radius: 999px;
-    background: #ffffff;
-    border: 1.5px solid #e6e6ef;
-    box-shadow: 0 1px 2px rgba(40, 30, 60, 0.05), 0 10px 24px -12px rgba(150, 55, 30, 0.22);
-    font-family: "Inter", sans-serif; font-size: 27px; font-weight: 400;
-    letter-spacing: -0.01em; color: #36364a;
-    font-feature-settings: "cv11", "ss03";
+    background: linear-gradient(180deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.26) 100%);
+    backdrop-filter: blur(28px) saturate(170%) brightness(1.04);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.85),
+      inset 0 -1px 1px rgba(255,255,255,0.35),
+      inset 0 -14px 28px -14px rgba(255,255,255,0.45),
+      0 0 0 1px rgba(150, 70, 50, 0.07),
+      0 2px 4px rgba(120, 45, 25, 0.06),
+      0 18px 36px -18px rgba(150, 55, 30, 0.35);
+    font-family: "Inter", sans-serif; font-size: 27px; font-weight: 450;
+    letter-spacing: -0.012em; color: #231c22;
+    font-feature-settings: "cv11", "ss03", "tnum";
   }
-  .sep { width: 1.5px; height: 26px; background: #d9d9e3; }
-  .sub { color: #7c7c8f; }
+  /* rim: brighter at the top, fading towards the bottom */
+  .pill::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.7));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* sheen: follows the pill's shape and fades out by the middle */
+  .pill::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.10) 48%, rgba(255,255,255,0) 60%);
+    z-index: -1; pointer-events: none;
+  }
+  .n { font-size: 20px; font-weight: 500; color: rgba(60, 35, 35, 0.52); letter-spacing: 0.02em; }
+  .sep { width: 1.5px; height: 26px; background: rgba(60, 35, 35, 0.16); }
+  .sub { color: rgba(45, 28, 32, 0.66); }
 </style></head><body>
 <div class="row">
-  <div class="pill">Cognitive Bias in Design</div>
-  <div class="pill">MAP Framework<span class="sep"></span><span class="sub">Figma</span></div>
-  <div class="pill">Decision Sprint<span class="sep"></span><span class="sub">Miroverse</span></div>
+  <div class="pill"><span class="n">01</span>Cognitive Bias in Design</div>
+  <div class="pill"><span class="n">02</span>MAP Framework<span class="sep"></span><span class="sub">Figma</span></div>
+  <div class="pill"><span class="n">03</span>Decision Sprint<span class="sep"></span><span class="sub">Miroverse</span></div>
 </div>
 <script>if (location.hash === "#print") document.body.classList.add("print");</script>
 </body></html>
