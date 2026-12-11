@@ -10,6 +10,8 @@ const path = require("path");
     const page = await browser.newPage({ viewport: { width: 2000, height: 2000 }, deviceScaleFactor: scale });
     await page.goto("file://" + path.join(__dirname, "cover.html") + hash);
     await page.evaluate(() => document.fonts.ready);
+    const font = await page.evaluate(() => document.fonts.check("27px Inter"));
+    if (!font) throw new Error("Inter is not available");
     await page.waitForLoadState("networkidle");
     await page.screenshot({ path: path.join(__dirname, name) });
     console.log("saved", name);
