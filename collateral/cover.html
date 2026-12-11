@@ -7,39 +7,33 @@
   body { background: url("layers/cover-characters.png") 0 0 / 2000px 2000px no-repeat; }
   body.print { background-image: url("layers/cover-characters@3600.png"); }
 
-  /* Same width as the browser window (x 180-1819), 44 px below it.
-     Pills copy the reference tags: they hug their text, white fill, hairline
-     border, Inter regular in slate. Every size is a multiple of the font
-     size (--f). The first pill starts at the window's left edge, the last
-     ends at its right edge, with equal space between them. */
-  .row {
-    --f: 24px;
-    position: absolute; left: 180px; top: 1457px; width: 1640px;
-    display: flex; justify-content: space-between;
-  }
+  /* Same width as the browser window (x 180-1819), 44 px below it:
+     three equal pills, 40 px apart. */
+  .row { position: absolute; left: 180px; top: 1457px; width: 1640px; display: flex; gap: 40px; }
+
+  /* Styled after the reference tags: a soft, lower-opacity white fill with a
+     thin grey border. Labels, not buttons. */
   .pill {
-    flex: none; display: flex; align-items: center; gap: calc(var(--f) * 0.5);
-    height: calc(var(--f) * 2.2); box-sizing: border-box;
-    padding: 0 calc(var(--f) * 1.05);
+    flex: 1; height: 84px; box-sizing: border-box; padding: 0 32px;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
     border-radius: 999px;
-    /* soft white: lets a little of the glow through */
-    background: rgba(255, 255, 255, 0.66);
-    backdrop-filter: blur(18px) saturate(120%);
-    border: calc(var(--f) * 0.07) solid rgba(70, 50, 60, 0.11);
-    box-shadow: 0 1px 2px rgba(80, 40, 40, 0.05);
-    font-family: "Inter", sans-serif; font-size: var(--f); font-weight: 400;
-    letter-spacing: -0.005em; color: #3b3b50; white-space: nowrap;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(195, 192, 205, 0.75);
+    font-family: "Inter", sans-serif; font-size: 27px; font-weight: 450;
+    letter-spacing: -0.012em; color: #2a2733; white-space: nowrap;
   }
-  .n { color: #9c94a0; font-feature-settings: "tnum"; }
-  .sep { color: #cbbfc4; }
+  .n { font-size: 20px; font-weight: 500; color: #8f8a98; letter-spacing: 0.02em; font-feature-settings: "tnum"; }
+  .sep { width: 1.5px; height: 26px; background: rgba(150, 145, 160, 0.4); }
+  .sub { color: #6c6776; }
 </style></head><body>
 <div class="row">
-  <div class="pill"><span class="n">01</span><span>Cognitive Bias in Design</span></div>
-  <div class="pill"><span class="n">02</span><span>MAP Framework</span><span class="sep">|</span><span>Figma</span></div>
-  <div class="pill"><span class="n">03</span><span>Decision Sprint</span><span class="sep">|</span><span>Miroverse</span></div>
+  <div class="pill"><span class="n">01</span>Cognitive Bias in Design</div>
+  <div class="pill"><span class="n">02</span>MAP Framework<span class="sep"></span><span class="sub">Figma</span></div>
+  <div class="pill"><span class="n">03</span>Decision Sprint<span class="sep"></span><span class="sub">Miroverse</span></div>
 </div>
 <script>
 if (location.hash === "#print") document.body.classList.add("print");
-document.fonts.ready.then(() => { window.fitted = 24; });
+document.fonts.ready.then(() => { window.fitted = 27; });
 </script>
 </body></html>
