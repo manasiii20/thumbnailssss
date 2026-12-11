@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Space+Mono&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: transparent; }
+  /* 30 px of room on every side for the shadow; the row itself is 1640 px wide */
+  .row { margin: 30px; width: 1640px; display: flex; gap: 22px; }
+  .pill {
+    flex: 1; height: 70px; box-sizing: border-box; padding: 0 30px 0 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: #141414; border: 1px solid rgba(255,255,255,0.10); border-radius: 999px;
+    box-shadow: 0 12px 26px rgba(150, 50, 25, 0.22), 0 2px 6px rgba(0,0,0,0.18);
+    font-family: "Space Grotesk", sans-serif; color: #ececec;
+  }
+  .l { display: flex; align-items: baseline; gap: 14px; }
+  .n { font-family: "Space Mono", monospace; font-size: 15px; color: #6e6e6e; letter-spacing: .04em; }
+  .t { font-size: 21px; font-weight: 500; letter-spacing: -0.005em; }
+  .r { display: flex; align-items: center; gap: 10px; font-size: 18px; color: #8d8d8d; }
+  .a { font-size: 17px; color: #bdbdbd; }
+</style></head><body>
+<div class="row">
+  <div class="pill"><div class="l"><span class="n">01</span><span class="t">Cognitive Bias in Design</span></div><div class="r"><span class="a">↗</span></div></div>
+  <div class="pill"><div class="l"><span class="n">02</span><span class="t">MAP Framework</span></div><div class="r"><span>Figma</span><span class="a">↗</span></div></div>
+  <div class="pill"><div class="l"><span class="n">03</span><span class="t">Decision Sprint</span></div><div class="r"><span>Miroverse</span><span class="a">↗</span></div></div>
+</div>
+</body></html>
