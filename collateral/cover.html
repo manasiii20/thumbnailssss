@@ -7,52 +7,48 @@
   body { background: url("layers/cover-characters.png") 0 0 / 2000px 2000px no-repeat; }
   body.print { background-image: url("layers/cover-characters@3600.png"); }
 
-  /* Same width as the browser window (x 180-1819), 44 px below it. */
-  .row { position: absolute; left: 180px; top: 1457px; width: 1640px; display: flex; gap: 40px; }
-
-  /* Frosted glass: see-through white that blurs the glow behind it, a bright
-     rim that fades from the top, a soft sheen on the upper half. Labels, not
-     buttons, so no arrows. */
+  /* Same width as the browser window (x 180-1819), 44 px below it.
+     Pills copy the reference tags: they hug their text, white fill, hairline
+     cool-grey border, Inter regular in slate. Every size is a multiple of the
+     font size (--f), which the script below picks so the row spans exactly
+     1640 px. */
+  .row {
+    --f: 30px;
+    position: absolute; left: 180px; top: 1457px; width: 1640px;
+    display: flex; justify-content: space-between;
+  }
   .pill {
-    position: relative; isolation: isolate;
-    flex: 1; height: 84px; box-sizing: border-box; padding: 0 32px;
-    display: flex; align-items: center; justify-content: center; gap: 18px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.26) 100%);
-    backdrop-filter: blur(28px) saturate(170%) brightness(1.04);
-    box-shadow:
-      inset 0 1px 1px rgba(255,255,255,0.85),
-      inset 0 -1px 1px rgba(255,255,255,0.35),
-      inset 0 -14px 28px -14px rgba(255,255,255,0.45),
-      0 0 0 1px rgba(150, 70, 50, 0.07),
-      0 2px 4px rgba(120, 45, 25, 0.06),
-      0 18px 36px -18px rgba(150, 55, 30, 0.35);
-    font-family: "Inter", sans-serif; font-size: 27px; font-weight: 450;
-    letter-spacing: -0.012em; color: #231c22;
-    font-feature-settings: "cv11", "ss03", "tnum";
+    flex: none; display: flex; align-items: center; gap: calc(var(--f) * 0.5);
+    height: calc(var(--f) * 2.2); box-sizing: border-box;
+    padding: 0 calc(var(--f) * 1.05);
+    border-radius: 999px; background: #ffffff;
+    border: calc(var(--f) * 0.075) solid #e4e4ed;
+    box-shadow: 0 1px 2px rgba(40, 40, 70, 0.04);
+    font-family: "Inter", sans-serif; font-size: var(--f); font-weight: 400;
+    letter-spacing: -0.005em; color: #3b3b50; white-space: nowrap;
   }
-  /* rim: brighter at the top, fading towards the bottom */
-  .pill::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.7));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    pointer-events: none;
-  }
-  /* sheen: follows the pill's shape and fades out by the middle */
-  .pill::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.10) 48%, rgba(255,255,255,0) 60%);
-    z-index: -1; pointer-events: none;
-  }
-  .n { font-size: 20px; font-weight: 500; color: rgba(60, 35, 35, 0.52); letter-spacing: 0.02em; }
-  .sep { width: 1.5px; height: 26px; background: rgba(60, 35, 35, 0.16); }
-  .sub { color: rgba(45, 28, 32, 0.66); }
+  .n { color: #a0a0b2; font-feature-settings: "tnum"; }
+  .sep { color: #c9c9d6; }
 </style></head><body>
 <div class="row">
-  <div class="pill"><span class="n">01</span>Cognitive Bias in Design</div>
-  <div class="pill"><span class="n">02</span>MAP Framework<span class="sep"></span><span class="sub">Figma</span></div>
-  <div class="pill"><span class="n">03</span>Decision Sprint<span class="sep"></span><span class="sub">Miroverse</span></div>
+  <div class="pill"><span class="n">01</span><span>Cognitive Bias in Design</span></div>
+  <div class="pill"><span class="n">02</span><span>MAP Framework</span><span class="sep">|</span><span>Figma</span></div>
+  <div class="pill"><span class="n">03</span><span>Decision Sprint</span><span class="sep">|</span><span>Miroverse</span></div>
 </div>
-<script>if (location.hash === "#print") document.body.classList.add("print");</script>
+<script>
+if (location.hash === "#print") document.body.classList.add("print");
+// Pick the font size so the pills, with the reference's gap of 0.7 x font size
+// between them, fill the 1640 px row exactly.
+document.fonts.ready.then(() => {
+  const row = document.querySelector(".row"), pills = [...row.children];
+  let f = 30;
+  for (let i = 0; i < 8; i++) {
+    row.style.setProperty("--f", f + "px");
+    const used = pills.reduce((w, p) => w + p.getBoundingClientRect().width, 0) + 2 * 0.7 * f;
+    f *= 1640 / used;
+  }
+  row.style.setProperty("--f", f + "px");
+  window.fitted = f;
+});
+</script>
 </body></html>

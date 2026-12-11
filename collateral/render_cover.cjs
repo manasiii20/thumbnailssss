@@ -13,6 +13,8 @@ const path = require("path");
     const font = await page.evaluate(() => document.fonts.check("27px Inter"));
     if (!font) throw new Error("Inter is not available");
     await page.waitForLoadState("networkidle");
+    await page.waitForFunction(() => window.fitted);
+    console.log("font size", (await page.evaluate(() => window.fitted)).toFixed(1));
     await page.screenshot({ path: path.join(__dirname, name) });
     console.log("saved", name);
     await page.close();
