@@ -4,7 +4,7 @@ as the layer the link pills are rendered onto (see cover.html).
 The characters share one baseline, sit GAP px above the browser window, and run
 from its left edge to its right edge with equal gaps between them.
 
-Run:  python3 collateral/build_cover.py && node collateral/render_cover.cjs
+Run:  python3 collateral/build_cover.py && node collateral/render_cover.cjs && python3 collateral/set_dpi.py
 """
 import numpy as np
 from PIL import Image
